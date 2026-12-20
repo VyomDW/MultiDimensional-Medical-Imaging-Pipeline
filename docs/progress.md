@@ -1,0 +1,77 @@
+# Research progress — December 20, 2026
+
+## Current objective
+
+Define a concept layer that produces named, calibrated radiological findings
+sufficient to support glioma, meningioma and metastasis classification. The next
+deliverable is a sourced concept inventory, a data-coverage audit, a recommended
+extraction approach and open questions. The literature check so far is preliminary.
+
+The options include supervised heads on frozen BrainIAC features, label-free
+concept projections, sparse autoencoders and an image-text model such as HLIP.
+Each needs trusted evaluation labels. Method selection remains open.
+
+## Completed work
+
+BraTS-GLI training data were inspected for 1,251 case folders with four sequences
+and masks. All 257 ReportX clinician-report IDs matched MRI cases. One examination
+per patient stem gave 253 selected patients, split into 202 development and 51
+reserved patients. These group assignments still require source-level verification
+of biological identity and pretraining overlap.
+
+Frozen feature extraction covered 1,012 scan/region inputs with zero failures,
+using T1c and FLAIR over whole-brain and context-preserving tumor crops. First-token
+and mean-token outputs were cached. Concept probes use report-derived labels.
+Thirty necrosis entries received user review of report wording. This review was
+stratified by the original label and was not expert image adjudication.
+
+Of 20 definite necrosis labels reviewed, 19 were confirmed and one false negative
+was corrected. Of ten unknowns, four became positive, four negative and two stayed
+unknown. The definite-label correction arose from negation extending into another
+clause. The extraction rule and a regression test were updated.
+
+## Development results
+
+After review, necrosis had 179 eligible development cases, 149 positive and 30
+negative. Mean-pooled BrainIAC features with logistic regression achieved pooled
+out-of-fold AUROC 0.745 in standard nested CV and 0.688 with sites held out.
+The expert-mask baseline achieved 0.702 on the latter comparison.
+
+RBF SVM tuning used the same eligible patients and folds. Mean-pooled features
+gave AUROC 0.634 in standard CV and 0.544 with sites held out. First-token SVM
+standard CV was 0.685. These exploratory results did not improve on logistic
+regression under the tested settings.
+
+Other site-held-out results with logistic regression:
+
+- Cystic component, 177 cases, 11 positive. BrainIAC 0.441, expert mask 0.634.
+- Midline shift, 189 cases, 101 positive. BrainIAC 0.644, expert mask 0.852.
+
+The November 17 follow-up records approximate 95% confidence intervals from
+whole-site resampling. Those intervals condition on fixed out-of-fold predictions
+and exclude training variation. Pooled predictions combine separately fitted
+models. The mean within-fold necrosis AUROCs were 0.721 for BrainIAC and 0.801 for
+masks, illustrating sensitivity to the aggregation statistic.
+
+## Label–mask audit
+
+All 179 definite-label necrosis cases contained a nonzero label-1 mask compartment,
+including all 30 report-negative cases. Presence-based agreement was 83.2%, equal
+to positive prevalence, with kappa zero. Label-1 volume alone gave AUROC 0.608
+against report-defined necrosis. Definitions and individual disagreements need
+adjudication before interpreting probe performance as encoder capability.
+
+## Outstanding work
+
+- Source and define appearance concepts that cover all three tumor types.
+- Audit explicit positives, negatives, uncertainty and omissions in ReportX.
+- Verify RadGenome report access, concept coverage and patient overlap.
+- Establish trusted labels and calibration procedures across tumor types/sites.
+- Choose a small comparative experiment based on that audit.
+- Assemble MEN/MET data and test whether concepts plus measurements support typing.
+- Build the LLM examination loop and evaluate evidence faithfulness afterward.
+
+Current evidence comes from glioma data. Cyst and midline labels remain largely
+unreviewed. The 51 reserved patients have not been used for model evaluation or
+selection. The project no longer treats 0.80 AUROC as a fixed gate. No concept-layer
+method, final tumor classifier or LLM agent has yet been validated end to end.

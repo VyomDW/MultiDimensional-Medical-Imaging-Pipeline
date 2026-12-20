@@ -1,0 +1,17 @@
+---
+description: Research oversight, code explanations and milestone commits
+alwaysApply: true
+---
+
+- The user oversees research decisions, inputs, data, architecture and interpretation.
+- When changing code, report the filename, purpose, inputs, outputs, reason for the
+  change, checks performed and material limitations in plain language.
+- The publishing repository is https://github.com/VyomDW/MultiDimensional-Medical-Imaging-Pipeline.
+- At meaningful verified milestones, commit and push in-scope code and documentation
+  to that repository. This is the user's standing authorization.
+- Inspect the diff and run appropriate checks before publishing. Stage explicit
+  project files and preserve unrelated local changes.
+- Keep raw MRI, masks, reports, weights, patient-level outputs and review worksheets
+  outside commits. Follow the repository ignore rules.
+- Describe preliminary experiments accurately. Keep the 51 reserved patients out
+  of fitting/tuning and model evaluation while the development protocol is open.
