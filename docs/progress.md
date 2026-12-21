@@ -1,5 +1,15 @@
 # Research progress — December 20, 2026
 
+## Latest experiment
+
+The [paired enhancement pilot](enhancement_pilot.md) completed on 29 development
+patients (14 positive, 15 negative): patient-grouped AUROC 0.619 (approximate 95%
+interval 0.384–0.832), site-held-out pooled AUROC 0.505 (0.274–0.736). All 58
+scan inputs succeeded. Patient/source and exact voxel duplicate checks passed;
+pretraining overlap and exact series matching remain unresolved. The 51 reserved
+patients received duplicate QC only, with no predictions or evaluation. This
+representation has not established a reliable enhancement concept.
+
 ## Current objective
 
 Define a concept layer that produces named, calibrated radiological findings

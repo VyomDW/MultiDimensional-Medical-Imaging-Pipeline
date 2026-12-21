@@ -22,8 +22,14 @@ Feature extraction and exploratory concept probes have been implemented. Current
 experiments use glioma cases. The concept vocabulary, supervision sources and
 extraction method are being reconsidered. The agent is future work.
 
+Latest: [paired enhancement pilot and leakage checks](docs/enhancement_pilot.md).
+Patient-grouped AUROC 0.619; site-held-out pooled AUROC 0.505 on 29 development
+patients. The concept is not validated for the LLM.
+
 ## Code guide
 
+- `scripts/enhancement_pilot.py` prepares the 29-patient paired T1 enhancement
+  experiment, checks leakage risks and runs development-only grouped evaluations.
 - `scripts/extract.py` takes a scan manifest, registered/skull-stripped NIfTI scans,
   masks and the pretrained BrainIAC checkpoint. It caches 768-dimensional features
   and writes feature rows, provenance and failures under the chosen output folder.
