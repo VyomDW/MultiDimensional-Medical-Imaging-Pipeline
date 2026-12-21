@@ -45,6 +45,10 @@ extraction method are being reconsidered. The agent is future work.
   preserves individual reader scores, checks patient-level votes and MRI metadata
   matches, and distinguishes absent findings from not-applicable scores. See
   [the VASARI findings and access limitations](docs/vasari_audit.md).
+- `scripts/audit_tcga_vasari.py` checks the larger public TCGA-LGG VASARI release,
+  matches source patient IDs to existing BraTS cases, excludes reserved cases,
+  and checks MRI headers and feature-cache coverage. See
+  [the TCGA label audit and remaining scan-matching caveat](docs/tcga_vasari_audit.md).
 - `scripts/summarize_siteheldout.py` calculates approximate confidence intervals by
   resampling entire sites of saved out-of-fold predictions.
 - `scripts/phase1_artifacts.py` produces a development-only label-review sample and

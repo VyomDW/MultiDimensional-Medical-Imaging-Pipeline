@@ -81,8 +81,15 @@ hashes, aggregate counts, local availability and limitations are documented.
   patients, including explicit present/absent codes and substantial disagreement
   for some concepts. All 33 match public image metadata, but sequence/timepoint
   matching is unresolved and MRI access is controlled. This is a potential small
-  concept-checking cohort, not the main CNN training source. Inspect larger TCGA
-  expert-score releases and verify exact MRI identity/availability next.
+  concept-checking cohort, not the main CNN training source. The larger TCGA
+  follow-up is recorded below.
+- The [TCGA-LGG VASARI audit](tcga_vasari_audit.md) found 188 expert-score rows,
+  with 63 exact source-patient matches after case normalization. Thirteen
+  reserved matches were excluded before label screening. All 50 remaining
+  matches have four MRI sequences and matching mask grids; 38 have cached
+  BrainIAC features. Those 38 have 20 enhancement-present and 18 enhancement-
+  absent scores. Exact annotation-to-examination identity remains unresolved;
+  candidate labels are not connected to training. No new model was fitted.
 - Establish trusted labels and calibration procedures across tumor types/sites.
 - Choose a small comparative experiment based on that audit.
 - Assemble MEN/MET data and test whether concepts plus measurements support typing.
