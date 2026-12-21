@@ -109,3 +109,4 @@ tzdata==2025.2
 urllib3==2.5.0
 wcwidth==0.6.0
 websockets==16.1.1
+xlrd==2.0.1

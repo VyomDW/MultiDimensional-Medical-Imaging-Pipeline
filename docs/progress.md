@@ -77,7 +77,12 @@ hashes, aggregate counts, local availability and limitations are documented.
 - Review candidate concept definitions and extraction accuracy against images.
 - Reconcile repeated examinations, source identities and pretraining overlap.
 - Obtain MEN/MET MRI and verify registration and mask definitions.
-- Inspect VASARI annotations as an additional source of structured supervision.
+- The [REMBRANDT VASARI audit](vasari_audit.md) found 99 expert ratings for 33
+  patients, including explicit present/absent codes and substantial disagreement
+  for some concepts. All 33 match public image metadata, but sequence/timepoint
+  matching is unresolved and MRI access is controlled. This is a potential small
+  concept-checking cohort, not the main CNN training source. Inspect larger TCGA
+  expert-score releases and verify exact MRI identity/availability next.
 - Establish trusted labels and calibration procedures across tumor types/sites.
 - Choose a small comparative experiment based on that audit.
 - Assemble MEN/MET data and test whether concepts plus measurements support typing.

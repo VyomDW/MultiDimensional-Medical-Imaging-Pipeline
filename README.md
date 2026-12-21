@@ -41,6 +41,10 @@ extraction method are being reconsidered. The agent is future work.
   screens candidate concept wording, checks overlap with our reserved registry,
   and prepares an unlabeled development review packet. See
   [the audit and limitations](docs/radgenome_audit.md).
+- `scripts/audit_vasari.py` audits the public REMBRANDT radiologist spreadsheet,
+  preserves individual reader scores, checks patient-level votes and MRI metadata
+  matches, and distinguishes absent findings from not-applicable scores. See
+  [the VASARI findings and access limitations](docs/vasari_audit.md).
 - `scripts/summarize_siteheldout.py` calculates approximate confidence intervals by
   resampling entire sites of saved out-of-fold predictions.
 - `scripts/phase1_artifacts.py` produces a development-only label-review sample and
