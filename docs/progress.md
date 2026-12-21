@@ -63,9 +63,21 @@ adjudication before interpreting probe performance as encoder capability.
 
 ## Outstanding work
 
+The first [RadGenome/ReportX coverage audit](radgenome_audit.md) is complete.
+The RadGenome tumor subset has 697 examinations (691 identifier stems), including
+46 overlapping the current ReportX registry. Nine reserved-case reports were
+excluded from concept screening. Three MEN stems span published source splits.
+Most appearance targets lack explicit negative wording, so the annotations
+cannot become complete training labels automatically. A 36-case blank
+ring-enhancement feasibility worksheet was prepared for expert image review;
+no new model training or reserved-patient evaluation was performed. Source
+hashes, aggregate counts, local availability and limitations are documented.
+
 - Source and define appearance concepts that cover all three tumor types.
-- Audit explicit positives, negatives, uncertainty and omissions in ReportX.
-- Verify RadGenome report access, concept coverage and patient overlap.
+- Review candidate concept definitions and extraction accuracy against images.
+- Reconcile repeated examinations, source identities and pretraining overlap.
+- Obtain MEN/MET MRI and verify registration and mask definitions.
+- Inspect VASARI annotations as an additional source of structured supervision.
 - Establish trusted labels and calibration procedures across tumor types/sites.
 - Choose a small comparative experiment based on that audit.
 - Assemble MEN/MET data and test whether concepts plus measurements support typing.

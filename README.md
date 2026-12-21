@@ -37,6 +37,10 @@ extraction method are being reconsidered. The agent is future work.
   out-of-fold predictions, selected hyperparameters and metrics.
 - `scripts/audit_report_masks.py` compares report-defined necrosis with label-1
   mask volume and records disagreement cases and review counts.
+- `scripts/audit_radgenome.py` downloads pinned public tumor-report annotations,
+  screens candidate concept wording, checks overlap with our reserved registry,
+  and prepares an unlabeled development review packet. See
+  [the audit and limitations](docs/radgenome_audit.md).
 - `scripts/summarize_siteheldout.py` calculates approximate confidence intervals by
   resampling entire sites of saved out-of-fold predictions.
 - `scripts/phase1_artifacts.py` produces a development-only label-review sample and
