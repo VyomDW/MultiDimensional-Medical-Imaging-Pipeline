@@ -1,6 +1,17 @@
 # Research progress — December 20, 2026
 
-## Latest experiment
+## Latest comparison
+
+The [tumor-context comparison](enhancement_crop_comparison.md) used the same
+29 patients and verified identical evaluation folds. Crop AUROC was 0.648 for
+patient-held-out evaluation and 0.490 for site-held-out evaluation, versus 0.619
+and 0.505 whole brain. Paired difference intervals include no change. All 58
+scans succeeded; 15 tests passed. This expert-mask-assisted comparison gives no
+clear evidence that cropping solves the concept problem. No reserved scans or
+labels were used. Recommend reviewing label coverage and representation choices
+before expanding classifier experiments or building the LLM agent.
+
+## Previous experiment
 
 The [paired enhancement pilot](enhancement_pilot.md) completed on 29 development
 patients (14 positive, 15 negative): patient-grouped AUROC 0.619 (approximate 95%

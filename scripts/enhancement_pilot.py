@@ -176,9 +176,9 @@ def run():
     failures = json.loads((OUT/'features/failures.json').read_text())
     if failures:
         raise ValueError('Feature extraction failures; do not silently drop patients')
-    # Use the prespecified whole-brain, mean-token features only. Each sequence
+    # Use the prespecified region and mean-token features only. Each sequence
     # contributes 768 numbers from frozen BrainIAC; no encoder weights are trained.
-    features = features[features.pooling.eq('mean_tokens') & features.region.eq('whole_brain')]
+    features = features[features.pooling.eq('mean_tokens') & features.region.eq(PROTOCOL['region'])]
     columns = [f'feature_{i}' for i in range(768)]
     blocks = []
     for seq in PROTOCOL['sequences']:

@@ -22,12 +22,18 @@ Feature extraction and exploratory concept probes have been implemented. Current
 experiments use glioma cases. The concept vocabulary, supervision sources and
 extraction method are being reconsidered. The agent is future work.
 
-Latest: [paired enhancement pilot and leakage checks](docs/enhancement_pilot.md).
+Latest: [tumor-crop comparison](docs/enhancement_crop_comparison.md): patient-held-out
+AUROC 0.648 versus 0.619 whole brain; site-held-out 0.490 versus 0.505. No clear
+improvement on the same 29 development patients.
+
+Previous: [paired enhancement pilot and leakage checks](docs/enhancement_pilot.md).
 Patient-grouped AUROC 0.619; site-held-out pooled AUROC 0.505 on 29 development
 patients. The concept is not validated for the LLM.
 
 ## Code guide
 
+- `scripts/enhancement_crop_comparison.py` runs a commented, secondary expert-mask
+  crop comparison with identical patients and folds to the whole-brain pilot.
 - `scripts/enhancement_pilot.py` prepares the 29-patient paired T1 enhancement
   experiment, checks leakage risks and runs development-only grouped evaluations.
 - `scripts/extract.py` takes a scan manifest, registered/skull-stripped NIfTI scans,
