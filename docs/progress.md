@@ -1,6 +1,16 @@
 # Research progress — December 20, 2026
 
-## Latest comparison
+## Latest CNN baseline
+
+The [frozen ResNet18 baseline](enhancement_cnn.md) completed all 58 scans on the
+same 29 patients and verified identical fold memberships. Patient-held-out AUROC
+was 0.562 (approximate 95% interval 0.339–0.770); site-held-out pooled AUROC was
+0.571 (0.359–0.776). Paired comparisons give no clear advantage over BrainIAC
+crops. This trained a logistic regression head, not the CNN. All 17 tests passed;
+no reserved scan or label was used. The 2D natural-image model and different
+preprocessing prevent an isolated CNN-versus-transformer conclusion.
+
+## Previous comparison
 
 The [tumor-context comparison](enhancement_crop_comparison.md) used the same
 29 patients and verified identical evaluation folds. Crop AUROC was 0.648 for

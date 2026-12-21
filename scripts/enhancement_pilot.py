@@ -169,17 +169,18 @@ def run():
         if hashlib.sha256((OUT/name).read_bytes()).hexdigest() != expected:
             raise ValueError('Prepared input changed: ' + name)
     extraction = json.loads((OUT/'features/extraction.json').read_text())
-    if extraction['extractor_sha256'] != hashlib.sha256((ROOT/'scripts/extract.py').read_bytes()).hexdigest():
+    if extraction['extractor_sha256'] != hashlib.sha256((ROOT/PROTOCOL.get('extractor_script', 'scripts/extract.py')).read_bytes()).hexdigest():
         raise ValueError('Extractor changed since caching')
     cohort = pd.read_csv(OUT/'cohort.csv')
     features = pd.read_csv(OUT/'features/features.csv')
     failures = json.loads((OUT/'features/failures.json').read_text())
     if failures:
         raise ValueError('Feature extraction failures; do not silently drop patients')
-    # Use the prespecified region and mean-token features only. Each sequence
-    # contributes 768 numbers from frozen BrainIAC; no encoder weights are trained.
-    features = features[features.pooling.eq('mean_tokens') & features.region.eq(PROTOCOL['region'])]
-    columns = [f'feature_{i}' for i in range(768)]
+    # Use the prespecified region and pooling only. Each sequence
+    # contributes a fixed feature vector; no encoder weights are trained.
+    features = features[features.pooling.eq(PROTOCOL.get('pooling', 'mean_tokens')) & features.region.eq(PROTOCOL['region'])]
+    feature_dim = PROTOCOL.get('feature_dim', 768)
+    columns = [f'feature_{i}' for i in range(feature_dim)]
     blocks = []
     for seq in PROTOCOL['sequences']:
         block = features[features.sequence.eq(seq)].set_index('patient_id')
@@ -188,10 +189,10 @@ def run():
         # Explicitly align patient order across sequences before concatenation.
         # Otherwise features from different patients could accidentally be paired.
         blocks.append(block.loc[cohort.case_id, columns].to_numpy())
-    # One row per patient: [768 precontrast features, 768 postcontrast features].
+    # One row per patient: [precontrast features, postcontrast features].
     # x is the classifier input; y below is the expert enhancement target.
     x = np.concatenate(blocks, axis=1)
-    if x.shape != (29, 1536) or not np.isfinite(x).all():
+    if x.shape != (29, 2 * feature_dim) or not np.isfinite(x).all():
         raise ValueError('Invalid paired features')
     y = cohort.y.to_numpy(dtype=int)
     groups = cohort.source_id.to_numpy()

@@ -22,7 +22,11 @@ Feature extraction and exploratory concept probes have been implemented. Current
 experiments use glioma cases. The concept vocabulary, supervision sources and
 extraction method are being reconsidered. The agent is future work.
 
-Latest: [tumor-crop comparison](docs/enhancement_crop_comparison.md): patient-held-out
+Latest: [frozen CNN baseline](docs/enhancement_cnn.md): ResNet18 features plus
+logistic regression reached AUROC 0.562 patient-held-out and 0.571 site-held-out.
+No clear advantage over BrainIAC was established.
+
+Previous: [tumor-crop comparison](docs/enhancement_crop_comparison.md): patient-held-out
 AUROC 0.648 versus 0.619 whole brain; site-held-out 0.490 versus 0.505. No clear
 improvement on the same 29 development patients.
 
@@ -32,6 +36,8 @@ patients. The concept is not validated for the LLM.
 
 ## Code guide
 
+- `scripts/enhancement_cnn.py` extracts frozen ImageNet ResNet18 features from
+  five tumor slices per sequence and evaluates the same development folds.
 - `scripts/enhancement_crop_comparison.py` runs a commented, secondary expert-mask
   crop comparison with identical patients and folds to the whole-brain pilot.
 - `scripts/enhancement_pilot.py` prepares the 29-patient paired T1 enhancement
