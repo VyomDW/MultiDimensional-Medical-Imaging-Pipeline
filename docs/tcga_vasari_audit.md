@@ -63,10 +63,13 @@ file availability and grid consistency, not clinical image quality.
 The published source mapping establishes patient identity, not exact scan
 identity. Neither the CSV nor the local mapping identifies the source DICOM
 Study/Series Instance UID or scored examination date. The inspected local NIfTI
-description field contains no source identifier. Exact acquisition/timepoint
-matching remains unresolved and must be documented or verified before treating
-the labels as definitive scan-level evaluation truth. Region-level localization
-is also absent from this score file.
+description field contains no source identifier. A [follow-up examination check](fomo_and_examination_review.md)
+found an additional official crosswalk with study dates: 39 of 50 cases have
+matching dates in the VASARI-associated image metadata, and 38 have one study
+record on that date. This corroborates examination identity but not the exact
+scored series. TCIA states that exact DICOM-series to BraTS-volume provenance
+was lost. The labels must not be called definitive scan-level evaluation truth.
+Region-level localization is also absent from this score file.
 
 ## Label coverage that can inform development
 

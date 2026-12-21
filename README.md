@@ -49,6 +49,9 @@ extraction method are being reconsidered. The agent is future work.
   matches source patient IDs to existing BraTS cases, excludes reserved cases,
   and checks MRI headers and feature-cache coverage. See
   [the TCGA label audit and remaining scan-matching caveat](docs/tcga_vasari_audit.md).
+- `scripts/audit_fomo_metadata.py` reviews the public FOMO45K metadata subset
+  linked from FOMO50K and checks official examination-date evidence for our
+  nonreserved TCGA candidates. See [the data assessment](docs/fomo_and_examination_review.md).
 - `scripts/summarize_siteheldout.py` calculates approximate confidence intervals by
   resampling entire sites of saved out-of-fold predictions.
 - `scripts/phase1_artifacts.py` produces a development-only label-review sample and

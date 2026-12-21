@@ -90,6 +90,14 @@ hashes, aggregate counts, local availability and limitations are documented.
   BrainIAC features. Those 38 have 20 enhancement-present and 18 enhancement-
   absent scores. Exact annotation-to-examination identity remains unresolved;
   candidate labels are not connected to training. No new model was fitted.
+- [Additional examination and FOMO checks](fomo_and_examination_review.md) reconfirmed
+  all 50 nonreserved source IDs through the official BraTS 2021 crosswalk.
+  Thirty-nine have a matching study date in the VASARI-associated image metadata;
+  38 have a single examination record on that date, including 29 development
+  patients. Exact series identity remains unverified and TCIA documents lost
+  series-to-volume provenance. Public FOMO45K metadata supplies broader image
+  coverage but no appearance-concept label columns; gated FOMO50K contents were
+  not downloaded. No MRI pixels were downloaded and no model was trained.
 - Establish trusted labels and calibration procedures across tumor types/sites.
 - Choose a small comparative experiment based on that audit.
 - Assemble MEN/MET data and test whether concepts plus measurements support typing.
